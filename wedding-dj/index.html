@@ -55,7 +55,7 @@
     .track button{background:transparent;border:0;color:#e5a18b;font-size:12px;padding:7px;cursor:pointer}
     .empty{color:var(--muted);font-size:13px;line-height:1.5;padding:8px 0}
     .hint{font-size:12px;color:var(--muted);line-height:1.55;margin:12px 2px 2px}
-    .install{display:none;width:100%;margin-top:12px;background:#314b5b;border:1px solid #5d7786;color:white;border-radius:13px;padding:13px;font-weight:650}
+    .install{display:block;width:100%;margin-top:12px;background:#314b5b;border:1px solid #5d7786;color:white;border-radius:13px;padding:13px;font-weight:650}
     footer{text-align:center;color:#8295a1;font-size:11px;padding:12px}
     audio{display:none}
     @media(max-width:360px){body{padding-left:11px;padding-right:11px}.panel{padding:14px}.playlist{min-height:128px}.playlist strong{font-size:17px}}
@@ -120,7 +120,7 @@
     <button class="add" id="addDance" type="button"><span>＋</span>Adaugă melodii pentru DANS</button>
   </section>
 
-  <button class="install" id="installBtn" type="button">Instalează aplicația</button>
+  <button class="install" id="installBtn" type="button">Instalează aplicația</button>\n  <p class="hint" style="text-align:center">Pe iPhone: deschide această pagină în Safari, apasă Partajare, apoi „Adaugă la ecranul principal”.</p>
   <footer>Muzica este păstrată pe acest iPhone. Nu este nevoie de internet după ce aplicația și melodiile au fost încărcate.</footer>
   <input id="fileFood" type="file" accept="audio/mpeg,.mp3,audio/*" multiple hidden>
   <input id="fileDance" type="file" accept="audio/mpeg,.mp3,audio/*" multiple hidden>
