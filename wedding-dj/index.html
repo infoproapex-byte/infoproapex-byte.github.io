@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b25">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Wedding DJ">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Wedding DJ 2027 · Eduard & Laura</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101b25;--panel:#192936;--panel2:#213746;--text:#f6f2e9;--muted:#aab9c2;--gold:#d8b779;--green:#2c7658;--orange:#a85a35;--line:#344957}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#243c4a 0,#101b25 58%);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(28px + env(safe-area-inset-bottom));}
+    main{max-width:620px;margin:0 auto}
+    header{text-align:center;padding:30px 8px 20px}
+    .eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700}
+    h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(32px,8vw,46px);margin:9px 0 5px}
+    .couple{color:var(--muted);font-size:15px;letter-spacing:.08em}
+    .date{margin-top:10px;color:var(--gold);font-size:12px}
+    .panel{background:rgba(25,41,54,.94);border:1px solid var(--line);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 14px 34px #0003}
+    .section-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.14em;font-weight:700;margin:0 0 12px}
+    .playlist-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .playlist{border:0;border-radius:18px;min-height:142px;padding:18px 12px;color:white;text-align:left;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff18;transition:transform .12s,filter .12s}
+    .playlist:active{transform:scale(.98)}
+    .playlist.food{background:linear-gradient(145deg,#327c5d,#1e513e)}
+    .playlist.dance{background:linear-gradient(145deg,#b86a3d,#713a2a)}
+    .playlist.active{outline:3px solid var(--gold);outline-offset:2px}
+    .symbol{font-size:30px}
+    .playlist strong{font-size:20px;letter-spacing:.04em}
+    .playlist small{font-size:12px;opacity:.85}
+    .now{display:flex;align-items:center;gap:12px}
+    .disc{width:48px;height:48px;border-radius:50%;background:linear-gradient(145deg,#d9bd82,#896d3c);display:grid;place-items:center;color:#18232b;font-size:21px;flex:none}
+    .track-info{min-width:0;flex:1}
+    .track-info strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}
+    .track-info span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+    .status{color:var(--gold);font-size:11px;text-transform:uppercase;letter-spacing:.1em}
+    .controls{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:9px;margin-top:18px}
+    .control{border:1px solid var(--line);border-radius:14px;background:var(--panel2);color:var(--text);padding:14px 8px;font-size:14px;font-weight:700;cursor:pointer}
+    .control.primary{background:var(--gold);color:#17232b;border-color:var(--gold);font-size:16px}
+    .control:disabled{opacity:.35;cursor:not-allowed}
+    .progress{width:100%;margin:18px 0 4px;accent-color:var(--gold)}
+    .times{display:flex;justify-content:space-between;color:var(--muted);font-size:11px}
+    .add{width:100%;border:1px dashed #718491;border-radius:14px;padding:14px;background:transparent;color:var(--text);font-weight:650;font-size:14px;cursor:pointer}
+    .add span{color:var(--gold);font-size:18px;margin-right:7px}
+    .library-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+    .count{font-size:11px;color:var(--muted)}
+    .track-list{list-style:none;padding:0;margin:0}
+    .track{display:flex;align-items:center;gap:9px;padding:11px 0;border-bottom:1px solid #ffffff12}
+    .track:last-child{border-bottom:0}
+    .track .number{color:var(--gold);font-size:12px;width:20px}
+    .track .name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+    .track button{background:transparent;border:0;color:#e5a18b;font-size:12px;padding:7px;cursor:pointer}
+    .empty{color:var(--muted);font-size:13px;line-height:1.5;padding:8px 0}
+    .hint{font-size:12px;color:var(--muted);line-height:1.55;margin:12px 2px 2px}
+    .install{display:none;width:100%;margin-top:12px;background:#314b5b;border:1px solid #5d7786;color:white;border-radius:13px;padding:13px;font-weight:650}
+    footer{text-align:center;color:#8295a1;font-size:11px;padding:12px}
+    audio{display:none}
+    @media(max-width:360px){body{padding-left:11px;padding-right:11px}.panel{padding:14px}.playlist{min-height:128px}.playlist strong{font-size:17px}}
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="eyebrow">Wedding DJ · 2027</div>
+    <h1>Eduard & Laura</h1>
+    <div class="couple">Muzica nunții noastre</div>
+    <div class="date">7 FEBRUARIE 2027</div>
+  </header>
+
+  <section class="panel">
+    <p class="section-label">Alege atmosfera</p>
+    <div class="playlist-grid">
+      <button class="playlist food" id="foodBtn" type="button">
+        <span class="symbol">🍽️</span><strong>MÂNCARE</strong><small>Muzică liniștită</small>
+      </button>
+      <button class="playlist dance" id="danceBtn" type="button">
+        <span class="symbol">💃</span><strong>DANS</strong><small>Muzică de petrecere</small>
+      </button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <p class="section-label">Acum se redă</p>
+    <div class="now">
+      <div class="disc">♫</div>
+      <div class="track-info">
+        <strong id="currentTitle">Nicio melodie selectată</strong>
+        <span id="currentList">Alege MÂNCARE sau DANS</span>
+      </div>
+      <div class="status" id="playStatus">GATA</div>
+    </div>
+    <input class="progress" id="progress" type="range" min="0" max="100" value="0" aria-label="Poziția melodiei">
+    <div class="times"><span id="elapsed">0:00</span><span id="duration">0:00</span></div>
+    <div class="controls">
+      <button class="control" id="stopBtn" type="button">■ STOP</button>
+      <button class="control primary" id="pauseBtn" type="button">▶ REDĂ</button>
+      <button class="control" id="nextBtn" type="button">URMĂTOAREA »</button>
+    </div>
+    <p class="hint">Când se termină o melodie, următoarea pornește automat. Schimbarea listei oprește melodia curentă și începe noua listă de la prima piesă.</p>
+  </section>
+
+  <section class="panel">
+    <div class="library-head">
+      <p class="section-label" style="margin:0">Lista MÂNCARE</p>
+      <span class="count" id="foodCount">0 melodii</span>
+    </div>
+    <ul class="track-list" id="foodTracks"><li class="empty">Adaugă melodiile liniștite pe care vrei să le auzi la masă.</li></ul>
+    <button class="add" id="addFood" type="button"><span>＋</span>Adaugă melodii pentru MÂNCARE</button>
+  </section>
+
+  <section class="panel">
+    <div class="library-head">
+      <p class="section-label" style="margin:0">Lista DANS</p>
+      <span class="count" id="danceCount">0 melodii</span>
+    </div>
+    <ul class="track-list" id="danceTracks"><li class="empty">Adaugă melodiile pentru dans și petrecere.</li></ul>
+    <button class="add" id="addDance" type="button"><span>＋</span>Adaugă melodii pentru DANS</button>
+  </section>
+
+  <button class="install" id="installBtn" type="button">Instalează aplicația</button>
+  <footer>Muzica este păstrată pe acest iPhone. Nu este nevoie de internet după ce aplicația și melodiile au fost încărcate.</footer>
+  <input id="fileFood" type="file" accept="audio/mpeg,.mp3,audio/*" multiple hidden>
+  <input id="fileDance" type="file" accept="audio/mpeg,.mp3,audio/*" multiple hidden>
+  <audio id="audio" playsinline preload="metadata"></audio>
+</main>
+<script>
+(() => {
+  const DB_NAME = "wedding-dj-2027";
+  const STORE = "tracks";
+  const audio = document.getElementById("audio");
+  const $ = id => document.getElementById(id);
+  let db, tracks = {food:[],dance:[]}, currentList = null, currentIndex = -1, currentUrl = null, deferredInstall = null;
+
+  function openDB(){
+    return new Promise((resolve,reject)=>{
+      const req=indexedDB.open(DB_NAME,1);
+      req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE)){const s=d.createObjectStore(STORE,{keyPath:"id"});s.createIndex("list","list",{unique:false});}};
+      req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);
+    });
+  }
+  function allTracks(){
+    return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readonly");const req=tx.objectStore(STORE).getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});
+  }
+  function saveTrack(track){
+    return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).put(track);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+  }
+  function removeTrack(id){
+    return new Promise((resolve,reject)=>{const tx=db.transaction(STORE,"readwrite");tx.objectStore(STORE).delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});
+  }
+  function fmt(n){if(!Number.isFinite(n))return "0:00";const m=Math.floor(n/60),s=Math.floor(n%60);return m+":"+String(s).padStart(2,"0");}
+  function refresh(){
+    for(const list of ["food","dance"]){
+      tracks[list].sort((a,b)=>a.addedAt-b.addedAt);
+      const ul=$(list+"Tracks"),count=$(list+"Count");count.textContent=tracks[list].length+" melodii";
+      ul.innerHTML="";
+      if(!tracks[list].length){const li=document.createElement("li");li.className="empty";li.textContent=list==="food"?"Adaugă melodiile liniștite pe care vrei să le auzi la masă.":"Adaugă melodiile pentru dans și petrecere.";ul.append(li);}
+      tracks[list].forEach((t,i)=>{const li=document.createElement("li");li.className="track";const no=document.createElement("span");no.className="number";no.textContent=String(i+1).padStart(2,"0");const name=document.createElement("span");name.className="name";name.textContent=t.name;const del=document.createElement("button");del.type="button";del.textContent="Șterge";del.setAttribute("aria-label","Șterge "+t.name);del.onclick=async()=>{if(currentList===list&&tracks[list][currentIndex]?.id===t.id)stop();await removeTrack(t.id);await loadTracks();};li.append(no,name,del);ul.append(li);});
+    }
+    $("foodBtn").classList.toggle("active",currentList==="food");
+    $("danceBtn").classList.toggle("active",currentList==="dance");
+  }
+  async function loadTracks(){const all=await allTracks();tracks={food:all.filter(t=>t.list==="food"),dance:all.filter(t=>t.list==="dance")};refresh();}
+  function releaseUrl(){if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null;}}
+  function showTrack(){
+    const t=tracks[currentList]?.[currentIndex];
+    $("currentTitle").textContent=t?t.name:"Nicio melodie selectată";
+    $("currentList").textContent=currentList==="food"?"Lista MÂNCARE":currentList==="dance"?"Lista DANS":"Alege MÂNCARE sau DANS";
+    $("playStatus").textContent=audio.paused?"PAUZĂ":"REDĂ";
+    refresh();
+    if("mediaSession" in navigator && t){navigator.mediaSession.metadata=new MediaMetadata({title:t.name,artist:"Eduard & Laura",album:"Wedding DJ 2027"});}
+  }
+  async function playAt(list,index){
+    if(!tracks[list]?.length){alert("Lista este goală. Adaugă mai întâi melodii MP3.");return;}
+    if(index<0||index>=tracks[list].length){stop();return;}
+    releaseUrl();currentList=list;currentIndex=index;
+    const t=tracks[list][index];currentUrl=URL.createObjectURL(t.blob);audio.src=currentUrl;audio.load();showTrack();
+    try{await audio.play();$("playStatus").textContent="REDĂ";}catch(e){$("playStatus").textContent="APASĂ REDĂ";console.warn(e);}
+  }
+  function stop(){audio.pause();audio.removeAttribute("src");audio.load();releaseUrl();currentIndex=-1;$("currentTitle").textContent="Muzica oprită";$("currentList").textContent="Alege MÂNCARE sau DANS";$("playStatus").textContent="STOP";$("progress").value=0;$("elapsed").textContent="0:00";$("duration").textContent="0:00";refresh();}
+  async function addFiles(list,files){
+    const chosen=[...files].filter(f=>f.type.startsWith("audio/")||f.name.toLowerCase().endsWith(".mp3"));
+    if(!chosen.length)return;
+    for(const f of chosen){await saveTrack({id:crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random(),list,name:f.name.replace(/\.[^.]+$/,""),blob:f,addedAt:Date.now()+Math.random()});}
+    await loadTracks();
+  }
+  $("foodBtn").onclick=()=>playAt("food",0);
+  $("danceBtn").onclick=()=>playAt("dance",0);
+  $("addFood").onclick=()=>$("fileFood").click();
+  $("addDance").onclick=()=>$("fileDance").click();
+  $("fileFood").onchange=e=>{addFiles("food",e.target.files);e.target.value="";};
+  $("fileDance").onchange=e=>{addFiles("dance",e.target.files);e.target.value="";};
+  $("stopBtn").onclick=stop;
+  $("pauseBtn").onclick=async()=>{if(!audio.src){if(currentList&&currentIndex>=0)await playAt(currentList,currentIndex);else if(tracks.food.length)await playAt("food",0);else if(tracks.dance.length)await playAt("dance",0);else alert("Adaugă mai întâi melodii MP3.");return;}if(audio.paused){try{await audio.play();}catch(e){console.warn(e);}}else audio.pause();};
+  $("nextBtn").onclick=()=>{if(currentList)playAt(currentList,currentIndex+1);};
+  audio.onended=()=>{if(currentList)playAt(currentList,currentIndex+1);};
+  audio.onplay=()=>{$("playStatus").textContent="REDĂ";$("pauseBtn").textContent="Ⅱ PAUZĂ";};
+  audio.onpause=()=>{if(audio.src){$("playStatus").textContent="PAUZĂ";$("pauseBtn").textContent="▶ REDĂ";}};
+  audio.ontimeupdate=()=>{if(audio.duration){$("progress").value=audio.currentTime/audio.duration*100;$("elapsed").textContent=fmt(audio.currentTime);$("duration").textContent=fmt(audio.duration);}};
+  $("progress").oninput=e=>{if(audio.duration)audio.currentTime=audio.duration*(Number(e.target.value)/100);};
+  if("mediaSession" in navigator){navigator.mediaSession.setActionHandler("play",()=>audio.play());navigator.mediaSession.setActionHandler("pause",()=>audio.pause());navigator.mediaSession.setActionHandler("nexttrack",()=>{if(currentList)playAt(currentList,currentIndex+1);});}
+  window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferredInstall=e;$("installBtn").style.display="block";});
+  $("installBtn").onclick=async()=>{if(deferredInstall){deferredInstall.prompt();await deferredInstall.userChoice;deferredInstall=null;$("installBtn").style.display="none";}else alert("Pe iPhone: deschide pagina în Safari, apasă butonul Partajare și alege «Adaugă la ecranul principal».");};
+  if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.warn));}
+  openDB().then(async d=>{db=d;await loadTracks();if(navigator.storage?.persist)navigator.storage.persist().catch(()=>{});}).catch(e=>{console.error(e);alert("Stocarea locală nu a putut fi pornită. Deschide aplicația în Safari și încearcă din nou.");});
+})();
+</script>
+</body>
+</html>
