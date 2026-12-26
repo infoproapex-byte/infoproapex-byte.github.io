@@ -27,6 +27,7 @@
     .playlist:active{transform:scale(.98)}
     .playlist.food{background:linear-gradient(145deg,#327c5d,#1e513e)}
     .playlist.dance{background:linear-gradient(145deg,#b86a3d,#713a2a)}
+    .playlist.blues{background:linear-gradient(145deg,#536b91,#293e60);grid-column:1/-1;min-height:108px}
     .playlist.active{outline:3px solid var(--gold);outline-offset:2px}
     .symbol{font-size:30px}
     .playlist strong{font-size:20px;letter-spacing:.04em}
@@ -79,6 +80,9 @@
       <button class="playlist dance" id="danceBtn" type="button">
         <span class="symbol">💃</span><strong>DANS</strong><small>Muzică de petrecere</small>
       </button>
+      <button class="playlist blues" id="bluesBtn" type="button">
+        <span class="symbol">🎷</span><strong>BLUESURI</strong><small>Blues lent și romantic</small>
+      </button>
     </div>
   </section>
 
@@ -120,10 +124,20 @@
     <button class="add" id="addDance" type="button"><span>＋</span>Adaugă melodii pentru DANS</button>
   </section>
 
+  <section class="panel">
+    <div class="library-head">
+      <p class="section-label" style="margin:0">Lista BLUESURI</p>
+      <span class="count" id="bluesCount">0 melodii</span>
+    </div>
+    <ul class="track-list" id="bluesTracks"><li class="empty">Adaugă bluesurile pentru momentele romantice.</li></ul>
+    <button class="add" id="addBlues" type="button"><span>＋</span>Adaugă melodii pentru BLUESURI</button>
+  </section>
+
   <button class="install" id="installBtn" type="button">Instalează aplicația</button>\n  <p class="hint" style="text-align:center">Pe iPhone: deschide această pagină în Safari, apasă Partajare, apoi „Adaugă la ecranul principal”.</p>
   <footer>Muzica este păstrată pe acest iPhone. Nu este nevoie de internet după ce aplicația și melodiile au fost încărcate.</footer>
   <input id="fileFood" type="file" accept="audio/mpeg,.mp3,audio/*" multiple hidden>
   <input id="fileDance" type="file" accept="audio/mpeg,.mp3,audio/*" multiple hidden>
+  <input id="fileBlues" type="file" accept="audio/mpeg,.mp3,audio/*" multiple hidden>
   <audio id="audio" playsinline preload="metadata"></audio>
 </main>
 <script>
@@ -132,7 +146,7 @@
   const STORE = "tracks";
   const audio = document.getElementById("audio");
   const $ = id => document.getElementById(id);
-  let db, tracks = {food:[],dance:[]}, currentList = null, currentIndex = -1, currentUrl = null, deferredInstall = null;
+  let db, tracks = {food:[],dance:[],blues:[]}, currentList = null, currentIndex = -1, currentUrl = null, deferredInstall = null;
 
   function openDB(){
     return new Promise((resolve,reject)=>{
@@ -152,7 +166,7 @@
   }
   function fmt(n){if(!Number.isFinite(n))return "0:00";const m=Math.floor(n/60),s=Math.floor(n%60);return m+":"+String(s).padStart(2,"0");}
   function refresh(){
-    for(const list of ["food","dance"]){
+    for(const list of ["food","dance","blues"]){
       tracks[list].sort((a,b)=>a.addedAt-b.addedAt);
       const ul=$(list+"Tracks"),count=$(list+"Count");count.textContent=tracks[list].length+" melodii";
       ul.innerHTML="";
@@ -161,8 +175,9 @@
     }
     $("foodBtn").classList.toggle("active",currentList==="food");
     $("danceBtn").classList.toggle("active",currentList==="dance");
+    $("bluesBtn").classList.toggle("active",currentList==="blues");
   }
-  async function loadTracks(){const all=await allTracks();tracks={food:all.filter(t=>t.list==="food"),dance:all.filter(t=>t.list==="dance")};refresh();}
+  async function loadTracks(){const all=await allTracks();tracks={food:all.filter(t=>t.list==="food"),dance:all.filter(t=>t.list==="dance"),blues:all.filter(t=>t.list==="blues")};refresh();}
   function releaseUrl(){if(currentUrl){URL.revokeObjectURL(currentUrl);currentUrl=null;}}
   function showTrack(){
     const t=tracks[currentList]?.[currentIndex];
@@ -188,10 +203,13 @@
   }
   $("foodBtn").onclick=()=>playAt("food",0);
   $("danceBtn").onclick=()=>playAt("dance",0);
+  $("bluesBtn").onclick=()=>playAt("blues",0);
   $("addFood").onclick=()=>$("fileFood").click();
   $("addDance").onclick=()=>$("fileDance").click();
+  $("addBlues").onclick=()=>$("fileBlues").click();
   $("fileFood").onchange=e=>{addFiles("food",e.target.files);e.target.value="";};
   $("fileDance").onchange=e=>{addFiles("dance",e.target.files);e.target.value="";};
+  $("fileBlues").onchange=e=>{addFiles("blues",e.target.files);e.target.value="";};
   $("stopBtn").onclick=stop;
   $("pauseBtn").onclick=async()=>{if(!audio.src){if(currentList&&currentIndex>=0)await playAt(currentList,currentIndex);else if(tracks.food.length)await playAt("food",0);else if(tracks.dance.length)await playAt("dance",0);else alert("Adaugă mai întâi melodii MP3.");return;}if(audio.paused){try{await audio.play();}catch(e){console.warn(e);}}else audio.pause();};
   $("nextBtn").onclick=()=>{if(currentList)playAt(currentList,currentIndex+1);};
