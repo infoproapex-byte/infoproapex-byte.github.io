@@ -156,7 +156,7 @@
       tracks[list].sort((a,b)=>a.addedAt-b.addedAt);
       const ul=$(list+"Tracks"),count=$(list+"Count");count.textContent=tracks[list].length+" melodii";
       ul.innerHTML="";
-      if(!tracks[list].length){const li=document.createElement("li");li.className="empty";li.textContent=list==="food"?"Adaugă melodiile liniștite pe care vrei să le auzi la masă.":"Adaugă melodiile pentru dans și petrecere.";ul.append(li);}
+      if(!tracks[list].length){const li=document.createElement("li");li.className="empty";li.textContent=list==="food"?"Adaugă melodiile liniștite pe care vrei să le auzi la masă.":list==="dance"?"Adaugă melodiile pentru dans și petrecere.":"Adaugă bluesurile pentru momentele romantice.";ul.append(li);}
       tracks[list].forEach((t,i)=>{const li=document.createElement("li");li.className="track";const no=document.createElement("span");no.className="number";no.textContent=String(i+1).padStart(2,"0");const name=document.createElement("span");name.className="name";name.textContent=t.name;const del=document.createElement("button");del.type="button";del.textContent="Șterge";del.setAttribute("aria-label","Șterge "+t.name);del.onclick=async()=>{if(currentList===list&&tracks[list][currentIndex]?.id===t.id)stop();await removeTrack(t.id);await loadTracks();};li.append(no,name,del);ul.append(li);});
     }
     $("foodBtn").classList.toggle("active",currentList==="food");
@@ -167,7 +167,7 @@
   function showTrack(){
     const t=tracks[currentList]?.[currentIndex];
     $("currentTitle").textContent=t?t.name:"Nicio melodie selectată";
-    $("currentList").textContent=currentList==="food"?"Lista MÂNCARE":currentList==="dance"?"Lista DANS":"Alege MÂNCARE sau DANS";
+    $("currentList").textContent=currentList==="food"?"Lista MÂNCARE":currentList==="dance"?"Lista DANS":currentList==="blues"?"Lista BLUESURI":"Alege o listă";
     $("playStatus").textContent=audio.paused?"PAUZĂ":"REDĂ";
     refresh();
     if("mediaSession" in navigator && t){navigator.mediaSession.metadata=new MediaMetadata({title:t.name,artist:"Eduard & Laura",album:"Wedding DJ 2027"});}
@@ -179,7 +179,7 @@
     const t=tracks[list][index];currentUrl=URL.createObjectURL(t.blob);audio.src=currentUrl;audio.load();showTrack();
     try{await audio.play();$("playStatus").textContent="REDĂ";}catch(e){$("playStatus").textContent="APASĂ REDĂ";console.warn(e);}
   }
-  function stop(){audio.pause();audio.removeAttribute("src");audio.load();releaseUrl();currentIndex=-1;$("currentTitle").textContent="Muzica oprită";$("currentList").textContent="Alege MÂNCARE sau DANS";$("playStatus").textContent="STOP";$("progress").value=0;$("elapsed").textContent="0:00";$("duration").textContent="0:00";refresh();}
+  function stop(){audio.pause();audio.removeAttribute("src");audio.load();releaseUrl();currentIndex=-1;$("currentTitle").textContent="Muzica oprită";$("currentList").textContent="Alege o listă de muzică";$("playStatus").textContent="STOP";$("progress").value=0;$("elapsed").textContent="0:00";$("duration").textContent="0:00";refresh();}
   async function addFiles(list,files){
     const chosen=[...files].filter(f=>f.type.startsWith("audio/")||f.name.toLowerCase().endsWith(".mp3"));
     if(!chosen.length)return;
